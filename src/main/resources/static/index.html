@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jewellery Shop Inventory</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <p class="eyebrow">Inventory and billing</p>
+        <h1>Jewellery Shop Inventory</h1>
+    </div>
+    <a class="api-link" href="/h2-console">Database</a>
+</header>
+
+<main>
+    <section class="dashboard">
+        <article class="metric">
+            <span>Gold Stock</span>
+            <strong id="goldStock">...</strong>
+            <small id="goldWeight">Loading weight</small>
+        </article>
+        <article class="metric">
+            <span>Silver Stock</span>
+            <strong id="silverStock">...</strong>
+            <small id="silverWeight">Loading weight</small>
+        </article>
+        <article class="metric">
+            <span>Gold Rate</span>
+            <strong id="goldRate">...</strong>
+            <small>per gram</small>
+        </article>
+        <article class="metric">
+            <span>Silver Rate</span>
+            <strong id="silverRate">...</strong>
+            <small>per gram</small>
+        </article>
+    </section>
+
+    <section class="workbench">
+        <div class="panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Live calculator</p>
+                    <h2>Check Price</h2>
+                </div>
+            </div>
+
+            <form id="priceForm" class="form">
+                <label>
+                    Jewellery item
+                    <select id="itemSelect" required></select>
+                </label>
+                <label>
+                    Quantity
+                    <input id="quantityInput" type="number" min="1" value="1" required>
+                </label>
+                <button type="submit">Calculate Price</button>
+            </form>
+
+            <div id="priceResult" class="result empty">
+                Select an item and calculate the selling price.
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Stock list</p>
+                    <h2>Available Jewellery</h2>
+                </div>
+                <button id="refreshButton" class="secondary" type="button">Refresh</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>Name</th>
+                        <th>Metal</th>
+                        <th>Purity</th>
+                        <th>Weight</th>
+                        <th>Qty</th>
+                    </tr>
+                    </thead>
+                    <tbody id="itemsTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
